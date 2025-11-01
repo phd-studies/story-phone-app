@@ -51,7 +51,7 @@ fun MainScreen(
             Button(
                 onClick = {
                     if (prompt.isNotBlank()) {
-                        mainViewModel.generateStory("Write a short story about: $prompt")
+                        mainViewModel.generateStory("Write a short story less than 300 tokens about: $prompt")
                     }
                 },
                 modifier = Modifier

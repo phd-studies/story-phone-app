@@ -21,9 +21,13 @@ class MainViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 _uiState.update { it.copy(isLoading = true) }
-                llmInference = LlmInference.createFromFile(
+                val options = LlmInference.LlmInferenceOptions.builder()
+                    .setModelPath("gemma-3n-e4b-it-int4.task")
+                    .setMaxTokens(300)
+                    .build()
+                llmInference = LlmInference.createFromOptions(
                     context,
-                    "gemma-3n-e4b-it-int4.task"
+                    options
                 )
                 _uiState.update { it.copy(isLoading = false) }
             } catch (e: Exception) {
